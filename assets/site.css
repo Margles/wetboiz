@@ -9,6 +9,7 @@
   --chip: #f2efe8;
   --accent: #2c4a8a;
   --accent-soft: #e9eef8;
+  --card: rgba(255, 255, 255, 0.88);
   --serif: "Source Serif 4", Georgia, "Iowan Old Style", "Times New Roman", serif;
   --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   color-scheme: light;
@@ -24,22 +25,42 @@
     --chip: #202226;
     --accent: #9db7ef;
     --accent-soft: #1e2636;
+    --card: rgba(20, 21, 23, 0.8);
     color-scheme: dark;
   }
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: #0b0c10; }
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--fg);
   font: 17px/1.62 var(--serif);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent); text-underline-offset: 2px; text-decoration-thickness: 1px; }
-main { max-width: 720px; margin: 0 auto; padding: 0 16px 80px; }
+main {
+  width: min(752px, calc(100% - 32px)); margin: 40px auto; padding: 0 32px 40px;
+  background: var(--card); border-radius: 18px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15); backdrop-filter: blur(18px) saturate(1.15);
+}
+
+/* space background (digest/bg.js sets --bg-img to the day's image) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: #0b0c10 var(--bg-img, none) center / cover no-repeat;
+}
+.bg-credit {
+  display: block; max-width: 752px; margin: -24px auto 0; padding: 0 16px 28px;
+  font: 0.72rem/1.45 var(--sans); color: rgba(255, 255, 255, 0.72); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.bg-credit a { color: rgba(255, 255, 255, 0.9); text-decoration: none; font-weight: 500; }
+.bg-credit a:hover { color: #fff; text-decoration: underline; }
+.bg-credit:hover { color: rgba(255, 255, 255, 0.95); }
+@media (min-width: 1260px) {
+  .bg-credit { position: fixed; right: 18px; bottom: 14px; width: 230px; margin: 0; padding: 0; text-align: right; }
+}
 
 /* top bar and masthead */
 .topbar {
@@ -141,6 +162,8 @@ a.cal-day:hover { background: var(--accent-soft); }
 
 @media (max-width: 520px) {
   body { font-size: 16px; }
+  main { width: calc(100% - 20px); margin: 10px auto; padding: 0 16px 28px; border-radius: 14px; }
+  .bg-credit { margin-top: -2px; }
   .masthead { padding: 26px 0 22px; }
   .masthead h1 { font-size: 1.75rem; }
   .paper { grid-template-columns: 1.7em 1fr; }
