@@ -22,13 +22,16 @@
   <p>Each weekday morning a script reads the new submissions and cross-lists in <span class="nowrap">hep-th</span>, <span class="nowrap">gr-qc</span>,
   <span class="nowrap">hep-ph</span>, and <span class="nowrap">astro-ph.CO</span>. Claude reads every title and abstract and rates how well the paper fits the topics listed below.</p>
   <p>The best matches then go through a quality check. Papers by authors in the curator's research network get this
-  check too, whatever their topic. Claude reads the beginning and end of each paper and looks at its authors'
-  publication records on INSPIRE-HEP. It looks for papers whose claims go well beyond what they actually work out,
+  check too, whatever their topic. Claude reads the beginning and end of each paper, plus any passages that
+  mention AI, and looks at its authors' publication records on INSPIRE-HEP. It looks for papers whose claims go well beyond what they actually work out,
   including papers that seem to be mostly machine-generated text with little physics behind it. A short publication
   record alone does not count against anyone.</p>
   <p>Papers that pass are ranked by relevance and quality, with a small boost for authors in the curator's network.
-  Each entry comes with a short summary of the paper and its quality score. A 🤖 marks papers whose authors say
-  they used AI tools. Using AI tools does not lower a paper's score.</p>
+  Each entry comes with a short summary of the paper and its quality score. A 🤖 marks papers that say AI did a
+  major part of the work behind their results, for example an AI system that derived a result or wrote the code that
+  produced it, or a neural network or other machine-learning method at the center of the analysis. Routine help such
+  as language editing, literature search, or checking calculations does not count. Hover over the 🤖 to see what the
+  AI did. Using AI in any role does not lower a paper's score.</p>
   <p class="note">The screening is automated and makes mistakes in both directions. If a paper is missing from the
   digest, that says very little about the paper.</p>
 
